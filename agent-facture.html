@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent | Paiement Facture</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">BNA</div>
+        <div class="sb-title">
+          <b>Agent Bancaire</b>
+          <span>Secure Portal</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a class="sb-link" href="agent-client.html">Ajouter Client</a>
+        <a class="sb-link active" href="agent-facture.html">Paiement Facture</a>
+        <a class="sb-link" href="agent-cash.html">Dépôt / Retrait</a>
+      </nav>
+
+      <div class="sb-footer">
+        <small>© BNA • Internal Use</small>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="title">
+          <b>Paiement Facture</b>
+          <span>Données chiffrées (AES) • CIN indexé via SHA-256</span>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge">BNA</span>
+          <button class="btn-danger" onclick="logout()" style="width:auto;">Logout</button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content">
+        <div class="card form-card">
+          <h2>Paiement Facture (Données chiffrées)</h2>
+          <p>Numéro facture + Nom/Prénom + CIN sont enregistrés chiffrés (AES).</p>
+
+          <form id="factureForm">
+            <div class="form-grid">
+
+              <div class="field">
+                <label>Numéro Facture</label>
+                <input id="f_number" type="text" placeholder="Facture Number" required>
+              </div>
+
+              <div class="field">
+                <label>Nom</label>
+                <input id="f_name" type="text" placeholder="Nom" required>
+              </div>
+
+              <div class="field">
+                <label>Prénom</label>
+                <input id="f_family" type="text" placeholder="Prénom" required>
+              </div>
+
+              <div class="field">
+                <label>CIN</label>
+                <input id="f_cin" type="text" placeholder="CIN" required>
+              </div>
+
+            </div>
+
+            <button class="btn-primary" type="submit">Valider Paiement</button>
+            <p id="factureMsg" class="msg" style="display:none;"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        Banking data is protected by role-based access and encryption (POC).
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

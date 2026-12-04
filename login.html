@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | BNA Secure Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="auth-wrap">
+    <div class="card auth-card">
+
+      <div class="auth-head">
+        <div class="brand">
+          <img src="bna.png" alt="BNA Logo" />
+          <h1>BNA Secure Portal</h1>
+          <p>Internal banking access</p>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <h2 style="margin:0 0 6px;">Secure Login</h2>
+        <p style="margin:0 0 12px;">Enter your credentials to access the portal.</p>
+
+        <form id="loginForm">
+          <label>Username</label>
+          <input id="loginUsername" type="text" placeholder="Username" required>
+
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="Password" required>
+
+          <button class="btn-primary" type="submit" style="margin-top:12px;">Sign In</button>
+
+          <p class="form-link">
+            Don’t have an account?
+            <a href="register.html">Create account</a>
+          </p>
+            <p class="form-link" style="margin-top:6px;">
+               Forgot password?<a href="#" onclick="requestPasswordReset()">Request reset</a>
+            </p>
+          <p id="loginMsg" class="msg" style="display:none;"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

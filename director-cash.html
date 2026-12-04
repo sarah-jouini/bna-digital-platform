@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Director | Dépôt / Retrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">BNA</div>
+        <div class="sb-title">
+          <b>Directeur</b>
+          <span>Secure Portal</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a class="sb-link" href="director-dashboard.html">Dashboard</a>
+        <a class="sb-link" href="director-clients.html">Recherche Clients</a>
+        <a class="sb-link" href="director-factures.html">Factures</a>
+        <a class="sb-link active" href="director-cash.html">Dépôt / Retrait</a>
+      </nav>
+
+      <div class="sb-footer">
+        <small>© BNA • Internal Use</small>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div class="title">
+          <b>Dépôt / Retrait</b>
+          <span>Recherche par CIN (hash) + historique déchiffré</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge">BNA</span>
+          <button class="btn-danger" onclick="logout()" style="width:auto;">Logout</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="card form-card">
+          <h2>Historique des opérations cash</h2>
+          <p>Affiche dépôt/retrait enregistrés pour un CIN (décryptés).</p>
+
+          <div class="form-grid" style="margin-top:10px;">
+            <div class="field" style="grid-column:1 / -1;">
+              <label>CIN</label>
+              <input id="searchCashCIN" type="text" placeholder="Enter CIN">
+            </div>
+          </div>
+
+          <button class="btn-primary" type="button" onclick="searchCash()">Search</button>
+
+          <p id="cashSearchMsg" class="msg" style="display:none;"></p>
+
+          <div id="cashResults" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Cash operations are stored encrypted (AES). Search uses SHA-256(CIN) index.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Director | Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">BNA</div>
+        <div class="sb-title">
+          <b>Directeur</b>
+          <span>Secure Portal</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a class="sb-link active" href="director-dashboard.html">Dashboard</a>
+        <a class="sb-link" href="director-clients.html">Recherche Clients</a>
+        <a class="sb-link" href="director-factures.html">Factures</a>
+        <a class="sb-link" href="director-cash.html">Dépôt / Retrait</a>
+      </nav>
+
+      <div class="sb-footer">
+        <small>© BNA • Internal Use</small>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="title">
+          <b>Dashboard Directeur</b>
+          <span>Vue globale • KPI + Historique • Données chiffrées</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge">BNA</span>
+          <button class="btn-danger" onclick="logout()" style="width:auto;">Logout</button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content">
+
+        <!-- KPIs -->
+        <div class="grid" style="margin-bottom:14px;">
+          <div class="stat">
+            <h2 id="kpiOpsToday">0</h2>
+            <p>Opérations aujourd’hui</p>
+          </div>
+          <div class="stat">
+            <h2 id="kpiDeposits">0</h2>
+            <p>Total dépôts (TND)</p>
+          </div>
+          <div class="stat">
+            <h2 id="kpiWithdraws">0</h2>
+            <p>Total retraits (TND)</p>
+          </div>
+          <div class="stat">
+            <h2 id="kpiClients">0</h2>
+            <p>Clients enregistrés</p>
+          </div>
+          <div class="stat">
+            <h2 id="kpiFactures">0</h2>
+            <p>Factures traitées</p>
+          </div>
+          <div class="stat">
+            <h2 id="kpiCashOps">0</h2>
+            <p>Opérations cash</p>
+          </div>
+        </div>
+
+        <!-- Last operations -->
+        <div class="card form-card" style="margin-bottom:14px;">
+          <h2>Dernières opérations</h2>
+          <p>Les 5 dernières opérations (factures + dépôt/retrait).</p>
+          <div id="lastOpsList"></div>
+        </div>
+
+        <!-- Crypto/Integrity Alerts -->
+        <div class="card form-card">
+          <h2>Alertes & Sécurité (POC)</h2>
+          <p>Statut du chiffrement et de l’intégrité des données.</p>
+
+          <div class="request-row">
+            <div>
+              <strong>Chiffrement AES</strong>
+              <div class="muted">Actif • Données stockées chiffrées</div>
+            </div>
+            <span class="badge">OK</span>
+          </div>
+
+          <div class="request-row">
+            <div>
+              <strong>Index SHA-256 (CIN)</strong>
+              <div class="muted">Recherche sécurisée sans stocker CIN en clair</div>
+            </div>
+            <span class="badge">OK</span>
+          </div>
+
+          <div class="request-row">
+            <div>
+              <strong>Intégrité des données</strong>
+              <div class="muted">Aucune anomalie détectée (POC)</div>
+            </div>
+            <span class="badge">OK</span>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        Director view: KPI monitoring + audit preview. In production, encryption keys must be server-side.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

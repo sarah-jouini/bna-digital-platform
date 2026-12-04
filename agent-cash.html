@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent | Dépôt / Retrait</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">BNA</div>
+        <div class="sb-title">
+          <b>Agent Bancaire</b>
+          <span>Secure Portal</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a class="sb-link" href="agent-client.html">Ajouter Client</a>
+        <a class="sb-link" href="agent-facture.html">Paiement Facture</a>
+        <a class="sb-link active" href="agent-cash.html">Dépôt / Retrait</a>
+      </nav>
+
+      <div class="sb-footer">
+        <small>© BNA • Internal Use</small>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <div class="title">
+          <b>Dépôt / Retrait</b>
+          <span>Transactions sécurisées • Données chiffrées (AES)</span>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="badge">BNA</span>
+          <button class="btn-danger" onclick="logout()" style="width:auto;">Logout</button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <section class="content">
+        <div class="card form-card">
+          <h2>Dépôt / Retrait (Données chiffrées)</h2>
+          <p>
+            Les informations du client, le CIN et le montant sont chiffrés avant stockage.
+          </p>
+
+          <form id="cashForm">
+            <div class="form-grid">
+
+              <div class="field">
+                <label>Nom</label>
+                <input id="m_name" type="text" placeholder="Nom" required>
+              </div>
+
+              <div class="field">
+                <label>Prénom</label>
+                <input id="m_family" type="text" placeholder="Prénom" required>
+              </div>
+
+              <div class="field">
+                <label>CIN</label>
+                <input id="m_cin" type="text" placeholder="CIN" required>
+              </div>
+
+              <div class="field">
+                <label>RIB / Compte</label>
+                <input id="m_account" type="text" placeholder="RIB / Account Number" required>
+              </div>
+
+              <div class="field">
+                <label>Montant (TND)</label>
+                <input id="m_amount" type="number" placeholder="Amount" required>
+              </div>
+
+              <div class="field">
+                <label>Type d’opération</label>
+                <select id="m_type" required>
+                  <option value="DEPOSIT">Dépôt (Put money)</option>
+                  <option value="WITHDRAW">Retrait (Take money)</option>
+                </select>
+              </div>
+
+            </div>
+
+            <button class="btn-primary" type="submit">Enregistrer Opération</button>
+            <p id="cashMsg" class="msg" style="display:none;"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        All cash operations are logged and protected using encryption (POC).
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
